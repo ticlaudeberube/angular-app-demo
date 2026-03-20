@@ -3,8 +3,20 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "type": "npm",
-      "script": "start",
+      "label": "Echo Node Version",
+      "type": "shell",
+      "command": ". $NVM_DIR/nvm.sh && nvm use && node -v",
+      "options": {
+        "shell": {
+          "executable": "/bin/zsh",
+          "args": ["-i", "-c"]
+        }
+      }
+    },
+    {
+      "label": "Start with NVM",
+      "type": "shell",
+      "command": ". $NVM_DIR/nvm.sh && nvm use && npm start",
       "isBackground": true,
       "problemMatcher": {
         "owner": "typescript",
