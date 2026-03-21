@@ -1,4 +1,4 @@
-import { Component, signal, computed, inject } from '@angular/core';
+import { Component, signal, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { UserService } from '../services/user.service';
 import { UserTableComponent } from './user-table.component';
 import { UpdatedUserListComponent } from './updated-user-list.component';
@@ -10,11 +10,15 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 @Component({
   selector: 'app-user',
   imports: [UserTableComponent, UpdatedUserListComponent, CreateUserComponent],
+  schemas: [NO_ERRORS_SCHEMA],
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <app-user-table [users]="fullUserList()"></app-user-table>
-    <br />
-    <app-create-user (createUser)="createUser($event)"></app-create-user>
-    <br />
+    <button class="addButton" (click)="showCreateUser.set(!showCreateUser())">
+      {{ showCreateUser() ? 'Cancel' : 'Add User' }}
+    </button>
+    @if (showCreateUser()) {
+      <app-create-user (createUser)="createUser($event)"></app-create-user>
+    }
     <app-user-table
       [shouldShowUpdate]="true"
       [users]="fullUserList()"
@@ -23,10 +27,21 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
     </app-user-table>
     <app-updated-user-list [users]="fullUserList()"></app-updated-user-list>
   `,
-  schemas: [NO_ERRORS_SCHEMA],
+  styles: [
+    `
+      .addButton {
+        margin: 1rem 0;
+        padding: 0.5rem 1rem;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+    `,
+  ],
 })
 export class UserComponent {
   private readonly userService = inject(UserService);
+  canAddUser = signal(true);
+  showCreateUser = signal(false);
 
   // Use the users signal from the service
   readonly userList = this.userService.users;

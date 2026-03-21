@@ -1,7 +1,9 @@
-import { Component, input, Signal, computed } from '@angular/core';
+import { Component, input, Signal, computed, ChangeDetectionStrategy } from '@angular/core';
 import { User } from '../types/user';
 import { DatePipe } from '@angular/common';
 @Component({
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-updated-user-list',
   imports: [DatePipe],
   template: `

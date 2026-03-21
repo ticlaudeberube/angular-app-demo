@@ -1,9 +1,19 @@
-import { Component, input, output, Signal, computed, NO_ERRORS_SCHEMA } from '@angular/core';
+import {
+  Component,
+  input,
+  output,
+  Signal,
+  computed,
+  NO_ERRORS_SCHEMA,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { User } from '../types/user';
 
 @Component({
   selector: 'app-user-table',
   schemas: [NO_ERRORS_SCHEMA],
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (shouldShowUpdatedUser()) {
       <app-updated-user-list [users]="users()"></app-updated-user-list>
