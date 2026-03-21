@@ -1,0 +1,25 @@
+# Ignore build outputs and dependencies
+/dist/
+/node_modules/
+/.angular/
+/.output/
+/.next/
+/.cache/
+
+# Ignore environment and config files
+.env*
+*.local
+*.log
+
+# Ignore generated files
+*.generated.ts
+*.ngfactory.ts
+*.ngsummary.json
+
+# Ignore test coverage
+/coverage/
+
+# Ignore IDE/editor files
+.vscode/
+.idea/
+.DS_Store
