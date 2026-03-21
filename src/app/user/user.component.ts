@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component, signal, computed } from '@angular/core';
 import { UserTableComponent } from './user-table.component';
 import { UpdatedUserListComponent } from './updated-user-list.component';
 import { User } from '../types/user';
@@ -10,15 +10,15 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
   standalone: true,
   imports: [UserTableComponent, UpdatedUserListComponent],
   template: `
-    <app-user-table [users]="userList()"></app-user-table>
+    <app-user-table [users]="fullUserList()"></app-user-table>
     <br />
     <app-user-table
       [shouldShowUpdate]="true"
-      [users]="userList()"
+      [users]="fullUserList()"
       (userUpdated)="handleUpdate($any($event))"
     >
     </app-user-table>
-    <app-updated-user-list [users]="userList()"></app-updated-user-list>
+    <app-updated-user-list [users]="fullUserList()"></app-updated-user-list>
   `,
   schemas: [NO_ERRORS_SCHEMA],
 })
@@ -28,6 +28,13 @@ export class UserComponent {
     { id: '2', firstName: 'Bob', lastName: 'Johnson', address: '456 Oak Ave' },
     { id: '3', firstName: 'Charlie', lastName: 'Brown', address: '789 Pine Rd' },
   ]);
+
+  readonly fullUserList = computed(() =>
+    this.userList().map((user: User) => ({
+      ...user,
+      fullName: `${user.firstName} ${user.lastName}`.trim(),
+    })),
+  );
 
   handleUpdate(userId: string) {
     // add a timestamp to the updated user
@@ -40,6 +47,7 @@ export class UserComponent {
         const updated = [...users];
         updated[idx] = {
           ...updated[idx],
+          fullName: `${updated[idx].firstName} ${updated[idx].lastName}`,
           timestamp,
         };
         return updated;

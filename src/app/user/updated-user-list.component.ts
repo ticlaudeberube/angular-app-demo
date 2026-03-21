@@ -54,12 +54,5 @@ import { DatePipe } from '@angular/common';
 export class UpdatedUserListComponent {
   users = input.required<User[]>();
 
-  readonly updatedUsers = computed(() =>
-    this.users()
-      .filter((user: any) => user.timestamp)
-      .map((user: User) => ({
-        ...user,
-        fullName: `${user.firstName} ${user.lastName}`.trim(),
-      })),
-  );
+  readonly updatedUsers = computed(() => this.users().filter((user: User) => user.timestamp));
 }

@@ -7,7 +7,7 @@ import { User } from '../types/user';
   schemas: [NO_ERRORS_SCHEMA],
   template: `
     @if (shouldShowUpdatedUser()) {
-      <app-updated-user-list [users]="fullUserList()"></app-updated-user-list>
+      <app-updated-user-list [users]="users()"></app-updated-user-list>
     } @else {
       <table>
         <thead>
@@ -20,7 +20,7 @@ import { User } from '../types/user';
           </tr>
         </thead>
         <tbody>
-          @for (user of fullUserList(); track user.fullName) {
+          @for (user of users(); track user.fullName) {
             <tr>
               <td>{{ user.fullName }}</td>
               <td>{{ user.address }}</td>
@@ -67,11 +67,4 @@ export class UserTableComponent {
   shouldShowUpdate = input<boolean | undefined>(undefined);
   shouldShowUpdatedUser = input<boolean | undefined>(undefined);
   userUpdated = output<string>();
-
-  readonly fullUserList = computed(() =>
-    this.users().map((user: User) => ({
-      ...user,
-      fullName: `${user.firstName} ${user.lastName}`.trim(),
-    })),
-  );
 }
