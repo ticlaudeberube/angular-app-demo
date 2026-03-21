@@ -16,8 +16,12 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
     <button class="addButton" (click)="showCreateUser.set(!showCreateUser())">
       {{ showCreateUser() ? 'Cancel' : 'Add User' }}
     </button>
-    @if (showCreateUser()) {
+    @defer (when showCreateUser()) {
       <app-create-user (createUser)="createUser($event)"></app-create-user>
+    } @placeholder {
+      <div>Click "Add User" to add a new user.</div>
+    } @loading (after 100ms; minimum 500ms) {
+      <div>Loading...</div>
     }
     <app-user-table
       [shouldShowUpdate]="true"
