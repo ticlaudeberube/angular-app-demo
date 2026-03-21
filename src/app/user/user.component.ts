@@ -1,5 +1,5 @@
 import { Component, signal, computed, inject } from '@angular/core';
-import { UserService } from './user.service';
+import { UserService } from '../services/user.service';
 import { UserTableComponent } from './user-table.component';
 import { UpdatedUserListComponent } from './updated-user-list.component';
 import { User } from '../types/user';
@@ -23,7 +23,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
   `,
   schemas: [NO_ERRORS_SCHEMA],
 })
-
+export class UserComponent {
   userList = signal<User[]>(inject(UserService).getUsers());
 
   readonly fullUserList = computed(() =>
