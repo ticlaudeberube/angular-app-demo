@@ -15,7 +15,7 @@ import { DatePipe } from '@angular/common';
         </tr>
       </thead>
       <tbody>
-        @for (user of updatedUsers(); track user.fullName) {
+        @for (user of updatedUsers(); track user.id) {
           <tr>
             <td>{{ user.fullName }}</td>
             <td>{{ user.timestamp | date: 'short' }}</td>

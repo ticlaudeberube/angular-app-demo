@@ -20,7 +20,7 @@ import { User } from '../types/user';
           </tr>
         </thead>
         <tbody>
-          @for (user of users(); track user.fullName) {
+          @for (user of users(); track user.id) {
             <tr>
               <td>{{ user.fullName }}</td>
               <td>{{ user.address }}</td>

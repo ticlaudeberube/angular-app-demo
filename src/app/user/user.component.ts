@@ -1,4 +1,5 @@
-import { Component, signal, computed } from '@angular/core';
+import { Component, signal, computed, inject } from '@angular/core';
+import { UserService } from './user.service';
 import { UserTableComponent } from './user-table.component';
 import { UpdatedUserListComponent } from './updated-user-list.component';
 import { User } from '../types/user';
@@ -22,12 +23,8 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
   `,
   schemas: [NO_ERRORS_SCHEMA],
 })
-export class UserComponent {
-  userList = signal<User[]>([
-    { id: '1', firstName: 'Alice', lastName: 'Smith', address: '123 Main St' },
-    { id: '2', firstName: 'Bob', lastName: 'Johnson', address: '456 Oak Ave' },
-    { id: '3', firstName: 'Charlie', lastName: 'Brown', address: '789 Pine Rd' },
-  ]);
+
+  userList = signal<User[]>(inject(UserService).getUsers());
 
   readonly fullUserList = computed(() =>
     this.userList().map((user: User) => ({

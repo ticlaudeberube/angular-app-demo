@@ -1,0 +1,14 @@
+import { Injectable } from '@angular/core';
+import { User } from '../types/user';
+import { v4 as uuidv4 } from 'uuid';
+
+@Injectable({ providedIn: 'root' })
+export class UserService {
+  getUsers(): User[] {
+    return [
+      { id: uuidv4(), firstName: 'Alice', lastName: 'Smith', address: '123 Main St' },
+      { id: uuidv4(), firstName: 'Bob', lastName: 'Johnson', address: '456 Oak Ave' },
+      { id: uuidv4(), firstName: 'Charlie', lastName: 'Brown', address: '789 Pine Rd' },
+    ];
+  }
+}
