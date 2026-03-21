@@ -9,7 +9,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 @Component({
   selector: 'app-user',
-  imports: [UserTableComponent, UpdatedUserListComponent, CreateUserComponent],
+  imports: [UserTableComponent, CreateUserComponent, UpdatedUserListComponent],
   schemas: [NO_ERRORS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
