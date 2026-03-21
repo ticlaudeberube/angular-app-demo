@@ -10,19 +10,23 @@ import { DatePipe } from '@angular/common';
     <table>
       <thead>
         <tr>
-          <th>Name</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Address</th>
           <th>Updated At</th>
         </tr>
       </thead>
       <tbody>
         @for (user of updatedUsers(); track user.id) {
           <tr>
-            <td>{{ user.fullName }}</td>
+            <td>{{ user.firstName }}</td>
+            <td>{{ user.lastName }}</td>
+            <td>{{ user.address }}</td>
             <td>{{ user.timestamp | date: 'short' }}</td>
           </tr>
         } @empty {
           <tr>
-            <td colspan="2">No updated users found.</td>
+            <td colspan="4">No updated users found.</td>
           </tr>
         }
       </tbody>

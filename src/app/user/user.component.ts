@@ -44,7 +44,6 @@ export class UserComponent {
         const updated = [...users];
         updated[idx] = {
           ...updated[idx],
-          fullName: `${updated[idx].firstName} ${updated[idx].lastName}`,
           timestamp,
         };
         return updated;
