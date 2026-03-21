@@ -8,7 +8,6 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 @Component({
   selector: 'app-user',
-  standalone: true,
   imports: [UserTableComponent, UpdatedUserListComponent],
   template: `
     <app-user-table [users]="fullUserList()"></app-user-table>
@@ -16,7 +15,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
     <app-user-table
       [shouldShowUpdate]="true"
       [users]="fullUserList()"
-      (userUpdated)="handleUpdate($any($event))"
+      (userUpdated)="handleUpdate($event)"
     >
     </app-user-table>
     <app-updated-user-list [users]="fullUserList()"></app-updated-user-list>

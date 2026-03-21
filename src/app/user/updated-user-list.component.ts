@@ -3,7 +3,6 @@ import { User } from '../types/user';
 import { DatePipe } from '@angular/common';
 @Component({
   selector: 'app-updated-user-list',
-  standalone: true,
   imports: [DatePipe],
   template: `
     <h3>Updated User List</h3>

@@ -3,7 +3,6 @@ import { User } from '../types/user';
 
 @Component({
   selector: 'app-user-table',
-  standalone: true,
   schemas: [NO_ERRORS_SCHEMA],
   template: `
     @if (shouldShowUpdatedUser()) {
