@@ -12,11 +12,13 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
   schemas: [NO_ERRORS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <button class="addButton" (click)="showCreateUser.set(!showCreateUser())">
-      {{ showCreateUser() ? 'Cancel' : 'Add User' }}
+    <button class="addButton" (click)="toggleFormCreateUserForm()">
+      {{ showCreateUserForm() ? 'Cancel' : 'Add User' }}
     </button>
-    @defer (when showCreateUser()) {
-      <app-create-user (createUser)="createUser($event)"></app-create-user>
+    @defer (when showCreateUserForm()) {
+      @if (showCreateUserForm()) {
+        <app-create-user (createUser)="createUser($event)"></app-create-user>
+      }
     } @placeholder {
       <div>Click "Add User" to add a new user.</div>
     } @loading (after 100ms; minimum 500ms) {
@@ -44,17 +46,22 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 export class UserComponent {
   private readonly userService = inject(UserService);
   canAddUser = signal(true);
-  showCreateUser = signal(false);
+  showCreateUserForm = signal(false);
 
   // Use the users signal from the service
   readonly userList = this.userService.getUsers();
 
   handleUpdate(update: { id: string; changes: Partial<User> }) {
     this.userService.updateUser(update.id, update.changes);
+    this.toggleFormCreateUserForm();
   }
 
-  // Example createUser method (could be called from a form)
   createUser(user: Omit<User, 'id'>) {
     this.userService.createUser(user);
+    this.toggleFormCreateUserForm();
+  }
+
+  toggleFormCreateUserForm() {
+    this.showCreateUserForm.update((state) => !state);
   }
 }
