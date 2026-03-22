@@ -1,26 +1,39 @@
-import { Component, input, output, ChangeDetectionStrategy } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { Component, input, output, ChangeDetectionStrategy, signal, computed } from '@angular/core';
 import { User } from '../types/user';
 
 @Component({
   selector: 'app-create-user',
-  imports: [FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+    <form (submit)="onSubmit($event)">
       <label>
         First Name:
-        <input name="firstName" [(ngModel)]="firstName" required />
+        <input
+          name="firstName"
+          [value]="firstName()"
+          (input)="firstName.set($any($event.target).value)"
+          required
+        />
       </label>
       <label>
         Last Name:
-        <input name="lastName" [(ngModel)]="lastName" required />
+        <input
+          name="lastName"
+          [value]="lastName()"
+          (input)="lastName.set($any($event.target).value)"
+          required
+        />
       </label>
       <label>
         Address:
-        <input name="address" [(ngModel)]="address" required />
+        <input
+          name="address"
+          [value]="address()"
+          (input)="address.set($any($event.target).value)"
+          required
+        />
       </label>
-      <button type="submit" [disabled]="!firstName || !lastName || !address">Create User</button>
+      <button type="submit" [disabled]="!formValid()">Create User</button>
     </form>
   `,
   styles: [
@@ -29,9 +42,9 @@ import { User } from '../types/user';
         padding: 10px;
         border: 1px solid #ccc;
         border-radius: 4px;
-        & button {
-          margin-left: 10px;
-        }
+      }
+      button {
+        margin-left: 10px;
       }
     `,
   ],
@@ -39,20 +52,23 @@ import { User } from '../types/user';
 export class CreateUserComponent {
   createUser = output<Omit<User, 'id'>>();
 
-  firstName = '';
-  lastName = '';
-  address = '';
+  firstName = signal('');
+  lastName = signal('');
+  address = signal('');
 
-  onSubmit() {
-    if (this.firstName && this.lastName && this.address) {
+  formValid = computed(() => !!this.firstName() && !!this.lastName() && !!this.address());
+
+  onSubmit(event: Event) {
+    event.preventDefault();
+    if (this.formValid()) {
       this.createUser.emit({
-        firstName: this.firstName,
-        lastName: this.lastName,
-        address: this.address,
+        firstName: this.firstName(),
+        lastName: this.lastName(),
+        address: this.address(),
       });
-      this.firstName = '';
-      this.lastName = '';
-      this.address = '';
+      this.firstName.set('');
+      this.lastName.set('');
+      this.address.set('');
     }
   }
 }

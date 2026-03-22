@@ -4,7 +4,6 @@ import { UserTableComponent } from './user-table.component';
 import { UpdatedUserListComponent } from './updated-user-list.component';
 import { CreateUserComponent } from './create-user.component';
 import { User } from '../types/user';
-
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 
 @Component({
