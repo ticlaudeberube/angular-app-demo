@@ -25,11 +25,11 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
     }
     <app-user-table
       [shouldShowUpdate]="true"
-      [users]="fullUserList()"
+      [users]="userList()"
       (userUpdated)="handleUpdate($event)"
     >
     </app-user-table>
-    <app-updated-user-list [users]="fullUserList()"></app-updated-user-list>
+    <app-updated-user-list [users]="userList()"></app-updated-user-list>
   `,
   styles: [
     `
@@ -48,30 +48,10 @@ export class UserComponent {
   showCreateUser = signal(false);
 
   // Use the users signal from the service
-  readonly userList = this.userService.users;
+  readonly userList = this.userService.getUsers();
 
-  readonly fullUserList = computed(() =>
-    this.userList().map((user: User) => ({
-      ...user,
-      fullName: `${user.firstName} ${user.lastName}`.trim(),
-    })),
-  );
-
-  handleUpdate(userId: string) {
-    const timestamp = new Date().toISOString();
-    // Update the user in the users list signal in the service
-    this.userService.users.update((users) => {
-      const idx = users.findIndex((user) => user.id === userId);
-      if (idx !== -1) {
-        const updated = [...users];
-        updated[idx] = {
-          ...updated[idx],
-          timestamp,
-        };
-        return updated;
-      }
-      return users;
-    });
+  handleUpdate(update: { id: string; changes: Partial<User> }) {
+    this.userService.updateUser(update.id, update.changes);
   }
 
   // Example createUser method (could be called from a form)

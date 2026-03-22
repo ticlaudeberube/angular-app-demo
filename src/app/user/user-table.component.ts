@@ -8,12 +8,12 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { User } from '../types/user';
-
+import { InlineEditFieldComponent } from './inline-edit-field.component';
 @Component({
   selector: 'app-user-table',
   schemas: [NO_ERRORS_SCHEMA],
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [InlineEditFieldComponent],
   template: `
     @if (shouldShowUpdatedUser()) {
       <app-updated-user-list [users]="users()"></app-updated-user-list>
@@ -21,7 +21,8 @@ import { User } from '../types/user';
       <table>
         <thead>
           <tr>
-            <th>Name</th>
+            <th>First Name</th>
+            <th>Last Name</th>
             <th>Address</th>
             @if (shouldShowUpdate()) {
               <th>Actions</th>
@@ -31,11 +32,35 @@ import { User } from '../types/user';
         <tbody>
           @for (user of users(); track user.id) {
             <tr>
-              <td>{{ user.fullName }}</td>
-              <td>{{ user.address }}</td>
+              <td>
+                <app-inline-edit-field
+                  [userId]="user.id"
+                  [fieldName]="'firstName'"
+                  [value]="user.firstName"
+                  (valueChange)="onFieldChange($any($event))"
+                ></app-inline-edit-field>
+              </td>
+              <td>
+                <app-inline-edit-field
+                  [userId]="user.id"
+                  [fieldName]="'lastName'"
+                  [value]="user.lastName"
+                  (valueChange)="onFieldChange($any($event))"
+                ></app-inline-edit-field>
+              </td>
+              <td>
+                <app-inline-edit-field
+                  [userId]="user.id"
+                  [fieldName]="'address'"
+                  [value]="user.address"
+                  (valueChange)="onFieldChange($any($event))"
+                ></app-inline-edit-field>
+              </td>
               @if (shouldShowUpdate()) {
                 <td>
-                  <button (click)="userUpdated.emit(user.id)">Update</button>
+                  <button (click)="updateUser(user)" [disabled]="isPristine(user.id)">
+                    Update
+                  </button>
                 </td>
               }
             </tr>
@@ -75,5 +100,25 @@ export class UserTableComponent {
   users = input.required<User[]>();
   shouldShowUpdate = input<boolean | undefined>(undefined);
   shouldShowUpdatedUser = input<boolean | undefined>(undefined);
-  userUpdated = output<string>();
+  userUpdated = output<{ id: string; changes: Partial<User> }>();
+  private pendingChanges: { [id: string]: Partial<User> } = {};
+
+  onFieldChange(event: { id: string; value: Partial<User> }) {
+    const { id, value } = event;
+    if (!this.pendingChanges[id]) {
+      this.pendingChanges[id] = {};
+    }
+    Object.assign(this.pendingChanges[id], value);
+  }
+
+  updateUser(user: User) {
+    const changes = this.pendingChanges[user.id] || {};
+    this.userUpdated.emit({ id: user.id, changes });
+    this.pendingChanges[user.id] = {};
+  }
+
+  isPristine(userId: string): boolean {
+    const changes = this.pendingChanges[userId] || {};
+    return Object.keys(changes).length === 0;
+  }
 }

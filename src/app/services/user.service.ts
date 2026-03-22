@@ -11,6 +11,15 @@ export class UserService {
     { id: uuidv4(), firstName: 'Charlie', lastName: 'Brown', address: '789 Pine Rd' },
   ]);
 
+  // Update an existing user by id
+  updateUser(id: string, changes: Partial<User>) {
+    this.users.update((users) =>
+      users.map((user) =>
+        user.id === id ? { ...user, ...changes, timestamp: new Date().toISOString() } : user,
+      ),
+    );
+  }
+
   // Add a new user to the list
   createUser(user: Omit<User, 'id'>) {
     const newUser: User = { ...user, id: uuidv4() };
