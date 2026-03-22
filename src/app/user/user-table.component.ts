@@ -4,6 +4,7 @@ import {
   output,
   Signal,
   computed,
+  signal,
   NO_ERRORS_SCHEMA,
   ChangeDetectionStrategy,
 } from '@angular/core';
@@ -101,24 +102,28 @@ export class UserTableComponent {
   shouldShowUpdate = input<boolean | undefined>(undefined);
   shouldShowUpdatedUser = input<boolean | undefined>(undefined);
   userUpdated = output<{ id: string; changes: Partial<User> }>();
-  private pendingChanges: { [id: string]: Partial<User> } = {};
+  pendingChanges = signal<{ [id: string]: Partial<User> }>({});
 
   onFieldChange(event: { id: string; value: Partial<User> }) {
     const { id, value } = event;
-    if (!this.pendingChanges[id]) {
-      this.pendingChanges[id] = {};
+    const current = { ...this.pendingChanges() };
+    if (!current[id]) {
+      current[id] = {};
     }
-    Object.assign(this.pendingChanges[id], value);
+    Object.assign(current[id], value);
+    this.pendingChanges.set(current);
   }
 
   updateUser(user: User) {
-    const changes = this.pendingChanges[user.id] || {};
+    const current = { ...this.pendingChanges() };
+    const changes = current[user.id] || {};
     this.userUpdated.emit({ id: user.id, changes });
-    this.pendingChanges[user.id] = {};
+    current[user.id] = {};
+    this.pendingChanges.set(current);
   }
 
   isPristine(userId: string): boolean {
-    const changes = this.pendingChanges[userId] || {};
+    const changes = this.pendingChanges()[userId] || {};
     return Object.keys(changes).length === 0;
   }
 }
