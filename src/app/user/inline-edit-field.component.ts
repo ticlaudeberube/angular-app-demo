@@ -3,7 +3,6 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-inline-edit-field',
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush, // OnPush works perfectly with Signals
   imports: [FormsModule],
   template: `

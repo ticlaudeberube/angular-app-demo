@@ -9,11 +9,11 @@ import {
 } from '@angular/core';
 import { User } from '../types/user';
 import { InlineEditFieldComponent } from './inline-edit-field.component';
+import { UpdatedUserListComponent } from './updated-user-list.component';
 @Component({
   selector: 'app-user-table',
   schemas: [NO_ERRORS_SCHEMA],
-  standalone: true,
-  imports: [InlineEditFieldComponent],
+  imports: [InlineEditFieldComponent, UpdatedUserListComponent],
   template: `
     @if (shouldShowUpdatedUser()) {
       <app-updated-user-list [users]="users()"></app-updated-user-list>

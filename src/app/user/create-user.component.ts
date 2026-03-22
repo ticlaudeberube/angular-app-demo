@@ -4,7 +4,6 @@ import { User } from '../types/user';
 
 @Component({
   selector: 'app-create-user',
-  standalone: true,
   imports: [FormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `

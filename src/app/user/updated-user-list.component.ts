@@ -2,7 +2,6 @@ import { Component, input, Signal, computed, ChangeDetectionStrategy } from '@an
 import { User } from '../types/user';
 import { DatePipe } from '@angular/common';
 @Component({
-  standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   selector: 'app-updated-user-list',
   imports: [DatePipe],
