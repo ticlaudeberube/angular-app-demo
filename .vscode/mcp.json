@@ -2,8 +2,12 @@
   // For more information, visit: https://angular.dev/ai/mcp
   "servers": {
     "angular-cli": {
-      "command": "${workspaceFolder}/start-mcp-nvm.sh",
-      "args": []
+      "command": "/bin/bash",
+      "args": ["/Users/claude/Documents/workspace/demos/angular-app-demo/start-mcp-nvm.sh"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp"]
     }
   }
 }
