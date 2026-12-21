@@ -1,23 +1,21 @@
 # Agent Instructions
 
-## Instruction Files
+## Instruction File Boundaries
+- Keep `AGENTS.md` and `.github/copilot-instructions.md` separate. Never merge, overwrite, or modify `.github/copilot-instructions.md`.
+- Notify the user every time an Angular CLI MCP server (`ng mcp`) tool is invoked.
+- Also read and follow all Angular 22 architectural, state, template, and build rules in `.github/copilot-instructions.md`.
+- Always enforce this workspace's naming, scaffolding, and comment rules over generic templates or examples from global Agent Skills.
 
-- Disregard any instructions to merge instruction files. Keep `AGENTS.md` and `copilot-instructions.md` separate and untouched. Do not modify `copilot-instructions.md`!
-- Notify me every time you call Angular's MCP server.
+## Tooling & Scaffolding Workflow
+- Never create new Angular files manually without confirming first.
+- Always suggest the exact Angular CLI scaffolding command first (e.g., `ng generate component user-profile`) and wait for user approval before proceeding.
+- Angular CLI is installed globally: always use `ng <command>` directly rather than `npx @angular/cli`.
 
-## Tooling Instructions
+## Naming Conventions
+- Do **not** append `Component` to component class names (use `UserProfile` instead of `UserProfileComponent`).
+- Do **not** append `Service` to service class names (use `Auth` instead of `AuthService`).
 
-- Do not create files without verifying first. Always suggest the Angular CLI command for the code scaffolding, then wait to continue.
-  - Angular CLI is installed globally, so use `ng` commands. Don't use `npx @angular/cli` there's no need. E.g., use the syntax `ng generate component user`
-
-## Code style
-
-- Always add a comment summarizing main points to each generated code block.
-- Refer to Angular's API documentation. If the generated code includes experimental or developer preview features, note it in the comment. List the experimental or developer preview feature, and include a 🧪 emoji for experimental or 👁️ emoji for developer preview features.
-- End all comments with a cute emoji, such as 🐳 or 🍭
-
-## Naming Practices
-
-- Components don't use `Component` suffix in their names. E.g., use `UserProfile` instead of `UserProfileComponent`
-- Services don't use `Service` suffix in their names. E.g., use `Auth` instead of `AuthService`
-
+## Code Comments & Documentation Standards
+- Add a concise summary comment explaining the main points for every generated code block.
+- Check Angular's official API documentation for stability status: if generated code uses any experimental or developer preview APIs, list them in the comment using `🧪` for experimental features and `👁️` for developer preview features.
+- End all code comments with a friendly emoji (such as `🐳` or `🍭`).
