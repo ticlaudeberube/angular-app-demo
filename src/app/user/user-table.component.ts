@@ -74,6 +74,7 @@ import { UpdatedUserListComponent } from './updated-user-list.component';
       </table>
     }
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [
     `
       table {
