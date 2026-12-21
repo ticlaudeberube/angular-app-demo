@@ -5,7 +5,7 @@ test('app should load with correct title', async ({ page }) => {
   await page.goto('/');
 
   // Verify the app loaded
-  await expect(page).toHaveTitle(/User Section/);
+  await expect(page).toHaveTitle(/AngularAppDemo/);
 });
 
 test('app should have main content', async ({ page }) => {
